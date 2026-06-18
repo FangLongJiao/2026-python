@@ -60,6 +60,15 @@
 - ✅ 資料未排序 + 只查一次 → linear 勝
 - ✅ 資料未排序 + 多次查詢 → sort 一次 + binary 多次 → 大 n 時 binary 勝
 
-## Stage 4 — (待填)
+## Stage 4 — 雷達圖
+
+| AI 反問我什麼 | 我怎麼回答 |
+|--------------|-----------|
+| function signature | create_radar(results: dict, output: str) |
+| dimensions | 時間 + 記憶體 + 複雜度 + 可讀性 |
+| edge case | assets/ 目錄不存在時自動建立 |
+| bounds | 至少 3 種方法資料 |
+| exception | ValueError + ImportError 處理 |
+| acceptance | PNG 確實產生且非空檔 |
 
 ## Stage 5 — (待填)

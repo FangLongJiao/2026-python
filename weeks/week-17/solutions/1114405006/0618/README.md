@@ -63,6 +63,17 @@ def set_search(data: list, target) -> bool:      # 回傳是否存在
 - **要比哪些維度、怎麼正規化、怎麼解讀,自己決定並寫進 `README.md`**(內容自由發揮)
 - `plot.py` 開頭加 `matplotlib.use("Agg")`;測試只驗 **PNG 確實產生且非空檔**
 
+### 雷達圖維度與正規化說明
+
+| 維度 | 正規化方法 | 說明 |
+|------|-----------|------|
+| **time** | 1 - (real_time / max_time) | 執行時間，越高越好 |
+| **memory** | 1 - (memory_usage / max_memory) | 記憶體使用量，越低越好 |
+| **complexity** | 1 - (impl_cost / max_cost) | 實作複雜度，越低越好 |
+| **readability** | (read_score / max_score) | 可讀性分數，越高越好 |
+
+所有維度正規化至 0–1 區間，1 代表該維度最佳表現，0 代表最差。
+
 ### Stage 5 安全性自掃
 
 對照 [OpenSSF Secure Coding Guide for Python](https://best.openssf.org/Secure-Coding-Guide-for-Python/),
