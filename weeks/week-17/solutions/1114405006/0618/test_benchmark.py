@@ -78,8 +78,8 @@ class TestBenchmark(unittest.TestCase):
             os.unlink(temp_path)
 
     def test_repeat_consistency(self):
-        """同樣 n 重複測試結果一致性（相對誤差 < 50%）"""
-        n_values = [1000]
+        """同樣 n 重複測試結果一致性（相對誤差 < 50%，較大 n 較穩定）"""
+        n_values = [100000]
         r1 = run_benchmark(n_values, repeat=3)[0]["methods"]
         r2 = run_benchmark(n_values, repeat=3)[0]["methods"]
 

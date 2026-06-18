@@ -71,4 +71,23 @@
 | exception | ValueError + ImportError 處理 |
 | acceptance | PNG 確實產生且非空檔 |
 
-## Stage 5 — (待填)
+## Stage 5 — 安全性自掃
+
+| AI 反問我什麼 | 我怎麼回答 |
+|--------------|-----------|
+| OpenSSF 條目選擇 | Exception Handling (05) + Numbers (03) + Neutralization (04) |
+| 目標檔案 | timing.py + search.py + benchmark.py |
+| Edge case | None input + empty input + boundary |
+| acceptance | 測試紅燈 → 修 code 綠燈 → commit |
+
+### 適用條目（3 條）
+| 條目 | CWE | 測試 | 修復檔案 |
+|------|-----|------|---------|
+| pyscg-0018 Validate Numeric Data | CWE-754 | timeit repeat must be int | timing.py |
+| pyscg-0004 Integer Loop Counters | CWE-197 | benchmark repeat must be int | benchmark.py |
+| pyscg-0047 Allow Lists Over Deny Lists | CWE-184 | search rejects non-list data | search.py（allow-list: only list） |
+
+### 不適用條目（理由）
+- **pyscg-0008 Prevent Format String Injection**: 本專案無使用者輸入字串格式化
+- **pyscg-0009 Prevent OS Command Injection**: 本專案無系統命令執行
+- **pyscg-0010 Prevent SQL Injection**: 本專案無資料庫操作

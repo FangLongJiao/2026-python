@@ -19,6 +19,8 @@ from typing import List, Any
 
 def linear_search(data: List[Any], target: Any) -> int:
     """線性搜尋：按順序逐一比對，找到回 index，找不到回 -1。"""
+    if not isinstance(data, list):
+        raise TypeError(f"data must be a list, got {type(data).__name__}")
     for i, val in enumerate(data):
         if val == target:
             return i
@@ -30,6 +32,8 @@ def binary_search(data: List[Any], target: Any) -> int:
     
     若 data 未排序，搜尋結果不保證正確。
     """
+    if not isinstance(data, list):
+        raise TypeError(f"data must be a list, got {type(data).__name__}")
     left, right = 0, len(data) - 1
     while left <= right:
         mid = (left + right) // 2
@@ -44,6 +48,8 @@ def binary_search(data: List[Any], target: Any) -> int:
 
 def set_search(data: List[Any], target: Any) -> bool:
     """集合搜尋：轉為 set 後查詢，回傳 True/False。"""
+    if not isinstance(data, list):
+        raise TypeError(f"data must be a list, got {type(data).__name__}")
     return target in set(data)
 
 

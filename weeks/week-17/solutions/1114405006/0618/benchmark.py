@@ -28,6 +28,8 @@ def run_benchmark(n_values: List[int], repeat: int = 3) -> List[Dict[str, Any]]:
         ValueError: n_values 包含非正整數
     """
     # 驗證 n_values
+    if not isinstance(repeat, int):
+        raise TypeError(f"repeat must be an integer, got {type(repeat).__name__}")
     for n in n_values:
         if not isinstance(n, int) or n <= 0:
             raise ValueError(f"n 必須為正整數，得到: {n}")

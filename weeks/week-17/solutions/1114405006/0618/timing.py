@@ -23,6 +23,8 @@ def timeit(func=None, *, repeat=3):
     Returns:
         Decorated function with timing capabilities
     """
+    if not isinstance(repeat, int):
+        raise TypeError(f"repeat must be an integer, got {type(repeat).__name__}")
     if repeat < 1:
         raise ValueError(f"repeat must be >= 1, got {repeat}")
     
